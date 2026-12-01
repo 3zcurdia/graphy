@@ -1,0 +1,22 @@
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - 'pkg/**/*'
+    - 'vendor/**/*'
+
+# DSL classes intentionally capture the block and instance_eval it,
+# so they cannot take the `&block`-less form this cop wants.
+Style/ExplicitBlockArgument:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+# Test methods are assertion-dense by nature; length and complexity limits
+# are a poor fit for them (and for the example scripts).
+Metrics:
+  Exclude:
+    - 'test/**/*'
+    - 'examples/**/*'

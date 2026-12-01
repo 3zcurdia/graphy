@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'bundler/setup'
 require 'graphy'
 
@@ -11,5 +13,5 @@ Graphy.define 'Life View' do
     entity 'Cat', 'Animal'
   end
 
-  write png: "#{$0}.png"
+  write png: "#{$PROGRAM_NAME}.png"
 end

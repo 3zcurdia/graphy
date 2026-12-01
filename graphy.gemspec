@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require_relative 'lib/graphy/version'
 
 Gem::Specification.new do |spec|
@@ -7,24 +9,29 @@ Gem::Specification.new do |spec|
   spec.email         = ['ing.ezcurdia@gmail.com']
 
   spec.summary       = 'Create diagrams as code.'
-  spec.description   = 'Create any graph diagram as code.'
+  spec.description   = 'A small DSL on top of ruby-graphviz to declare graph ' \
+                       'diagrams as code and render them with Graphviz.'
   spec.homepage      = 'https://github.com/3zcurdia/graphy'
   spec.license       = 'MIT'
-  spec.required_ruby_version = Gem::Requirement.new('>= 2.3.0')
-
-  # spec.metadata["allowed_push_host"] = "TODO: Set to 'http://mygemserver.com'"
+  spec.required_ruby_version = '>= 3.3.0'
 
   spec.metadata['homepage_uri'] = spec.homepage
   spec.metadata['source_code_uri'] = 'https://github.com/3zcurdia/graphy'
-  # spec.metadata["changelog_uri"] = "TODO: Put your gem's CHANGELOG.md URL here."
+  spec.metadata['changelog_uri'] = 'https://github.com/3zcurdia/graphy/blob/main/CHANGELOG.md'
+  spec.metadata['bug_tracker_uri'] = 'https://github.com/3zcurdia/graphy/issues'
+  spec.metadata['rubygems_mfa_required'] = 'true'
+  # Uncomment and set only if you push to a private gem server:
+  # spec.metadata['allowed_push_host'] = 'https://example.com'
 
-  # Specify which files should be added to the gem when it is released.
-  # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
-  spec.files = Dir.chdir(File.expand_path(__dir__)) do
-    `git ls-files -z`.split("\x0").reject { |f| f.match(%r{^(test|spec|features)/}) }
-  end
-  spec.bindir        = 'exe'
-  spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
+  # Explicit file list instead of `git ls-files`: the gem packages the same
+  # way whether it is built from a checkout or from an export/tarball.
+  spec.files = Dir[
+    'lib/**/*.rb',
+    'CHANGELOG.md',
+    'CODE_OF_CONDUCT.md',
+    'LICENSE.txt',
+    'README.md'
+  ]
   spec.require_paths = ['lib']
 
   spec.add_dependency 'ruby-graphviz', '~> 1.2.0'

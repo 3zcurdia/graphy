@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'bundler/setup'
 require 'graphy'
 
@@ -15,5 +17,5 @@ Graphy.define 'Life View' do
     meths :scratch
   end
 
-  write png: "#{$0}.png"
+  write png: "#{$PROGRAM_NAME}.png"
 end
