@@ -50,3 +50,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   builds are reproducible.
 - Internal requires use `require_relative`, and every file carries
   `# frozen_string_literal: true`.
+
+### Known issues
+
+- `ruby-graphviz` 1.2.5 (last released 2016) mutates string literals, so
+  Ruby 3.4+ prints `literal string will be frozen in the future` warnings
+  when it builds a graph. `rake test` runs with warnings enabled, so
+  `test/test_helper.rb` filters that exact upstream message by gem path;
+  warnings from this project's own files are unaffected. If Ruby ever makes
+  frozen string literals the default, this dependency will need a patch or a
+  replacement — tracked as the main remaining risk for future Ruby releases.
