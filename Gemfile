@@ -10,5 +10,5 @@ group :dev, :test do
 end
 
 group :test do
-  gem 'minitest', '~> 5.27', require: false
+  gem 'minitest', '~> 6.1', require: false
 end
