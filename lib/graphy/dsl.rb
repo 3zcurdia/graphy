@@ -1,14 +1,19 @@
-module Graphy
-  class Dsl
-    attr_accessor :diagram
+# frozen_string_literal: true
 
-    def initialize(name, options = {}, &block)
-      @diagram = Diagram.new(name, options, &block)
-      instance_eval(&block) if block_given?
+module Graphy
+  # The public DSL surface. The block is instance_eval'd against the Dsl.
+  class Dsl
+    attr_reader :diagram
+
+    def initialize(name, **options, &block)
+      raise Error, 'Diagram name is required' if name.nil? || name.to_s.strip.empty?
+
+      @diagram = Diagram.new(name, **options)
+      instance_eval(&block) if block
     end
 
     def namespace(name, &block)
-      diagram.draw_graph(Dsl.new(name, { parent: diagram.graph }, &block).diagram)
+      diagram.draw_graph(Dsl.new(name, parent: diagram.graph, &block).diagram)
     end
 
     def component(name, &block)
@@ -19,8 +24,9 @@ module Graphy
       node(name, shape: 'note', &block)
     end
 
-    def node(name, shape: 'circle', &block)
-      options = {diagram: diagram, shape: shape}
+    def node(name, shape: nil, &block)
+      options = { diagram: diagram }
+      options[:shape] = shape if shape
       Node.for(name, **options).build(&block)
     end
 
@@ -34,8 +40,8 @@ module Graphy
       Node.for(from, diagram: diagram).add_dependency(to, **options)
     end
 
-    def write(options = {})
-      diagram.write(options)
+    def write(**options)
+      diagram.write(**options)
     end
   end
 end
