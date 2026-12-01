@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Full Minitest suite covering the DSL, `Node`, `Entity`, `Diagram`,
   integration with both README examples, and regression tests for the
   orientation and cross-diagram edge bugs.
-- GitHub Actions CI (Ruby 3.2 / 3.3 / 3.4 / 4.0 / head plus a RuboCop job),
+- GitHub Actions CI (Ruby 3.3 / 3.4 / 4.0 / head plus a RuboCop job),
   replacing the defunct Travis CI configuration.
 - RuboCop as a development dependency with a project configuration.
 - `CHANGELOG.md`, plus `changelog_uri`, `bug_tracker_uri` and
@@ -42,7 +42,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Minimum supported Ruby is 3.2 (`required_ruby_version >= 3.2.0`).
+- Minimum supported Ruby is 3.3 (`required_ruby_version >= 3.3.0`). Ruby 3.2
+  reached end of life in March 2026, and `parallel` 2.x — a RuboCop
+  dependency — already requires Ruby >= 3.3.
 - Gem file list is explicit (`Dir[...]`) instead of `git ls-files`, and the
   dead `bindir`/`executables` entries were removed.
 - Development dependencies live in the Gemfile only: `rake ~> 13.0`,

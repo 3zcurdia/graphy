@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.2', '3.3', '3.4', '4.0', 'head']
+        ruby: ['3.3', '3.4', '4.0', 'head']
     # ruby-head tracks the next release and is allowed to fail.
     continue-on-error: ${{ matrix.ruby == 'head' }}
     steps:

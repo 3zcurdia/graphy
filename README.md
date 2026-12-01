@@ -7,7 +7,7 @@ DSL to create graph diagrams as code
 
 ## Requirements
 
-- Ruby >= 3.2 (the suite runs on 3.2, 3.3, 3.4 and 4.0)
+- Ruby >= 3.3 (the suite runs on 3.3, 3.4 and 4.0)
 - [Graphviz](https://graphviz.org) with `dot` in your `PATH` — only needed to
   render files with `write`. Building a diagram and inspecting its DOT source
   requires nothing else.

@@ -2,7 +2,7 @@
 
 Ruby gem: a small DSL for building Graphviz diagrams as code. Wraps the `ruby-graphviz` gem.
 
-Requires Ruby >= 3.2 (tested on 3.2, 3.3, 3.4, 4.0).
+Requires Ruby >= 3.3 (tested on 3.3, 3.4, 4.0).
 
 ## Commands
 
@@ -62,6 +62,6 @@ Graphy.define(name, **options) { ... }   # lib/graphy.rb
 
 ## Misc
 
-- CI is GitHub Actions (`.github/workflows/ci.yml`): a Ruby 3.2/3.3/3.4/4.0/head test matrix plus a RuboCop job; `ruby-head` is allowed to fail. Dependabot updates bundler and actions monthly.
+- CI is GitHub Actions (`.github/workflows/ci.yml`): a Ruby 3.3/3.4/4.0/head test matrix plus a RuboCop job; `ruby-head` is allowed to fail. Dependabot updates bundler and actions monthly.
 - `Gemfile.lock` is **committed** (platforms: `ruby`, `arm64-darwin-23`, `x86_64-linux`) so `ruby/setup-ruby`'s `bundler-cache` works and builds are reproducible. Development dependencies live in the `Gemfile`, never the gemspec.
 - `graphy.gemspec` lists files with `Dir[...]` (no `git ls-files` dependency at build time) and ships no executables, so `bin/` holds dev-only scripts.
