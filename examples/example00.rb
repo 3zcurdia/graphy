@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'bundler/setup'
 require 'graphviz/dsl'
 
@@ -9,5 +11,5 @@ digraph :example do
   end
   friendly << dog
 
-  output(png: "#{$0}.png")
+  output(png: "#{$PROGRAM_NAME}.png")
 end

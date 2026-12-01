@@ -13,3 +13,10 @@ Style/ExplicitBlockArgument:
 
 Style/StringLiterals:
   EnforcedStyle: single_quotes
+
+# Test methods are assertion-dense by nature; length and complexity limits
+# are a poor fit for them (and for the example scripts).
+Metrics:
+  Exclude:
+    - 'test/**/*'
+    - 'examples/**/*'

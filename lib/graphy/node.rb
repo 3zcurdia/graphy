@@ -9,7 +9,7 @@ module Graphy
     def self.for(node, **params)
       case node
       when Entity, Node then node
-      when String then new(**params.merge(name: node))
+      when String then new(**params, name: node)
       else raise Error, "Invalid node: #{node.inspect} (#{node.class})"
       end
     end
@@ -21,12 +21,12 @@ module Graphy
     end
 
     # Draws the edge self -> dependency, once per diagram.
-    def add_dependency(dependency, **options)
+    def add_dependency(dependency, **)
       dependency = self.class.for(dependency, diagram: diagram)
       return if diagram.edge_drawn?(self, dependency)
 
       diagram.track_edge(self, dependency)
-      draw_dependency_edge(dependency, **options)
+      draw_dependency_edge(dependency, **)
     end
     alias uses add_dependency
 

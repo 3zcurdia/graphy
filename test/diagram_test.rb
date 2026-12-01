@@ -3,8 +3,8 @@
 require 'test_helper'
 
 class DiagramTest < Minitest::Test
-  def dot_for(**options, &block)
-    Graphy.define('Diagram', **options, &block).diagram.graph.to_s
+  def dot_for(**, &)
+    Graphy.define('Diagram', **, &).diagram.graph.to_s
   end
 
   # --- graph defaults ----------------------------------------------------
@@ -101,7 +101,7 @@ class DiagramTest < Minitest::Test
   # --- writing -----------------------------------------------------------
 
   def test_write_forwards_options_to_the_diagram
-    dsl = Graphy.define('W') {}
+    dsl = Graphy.define('W') { node 'A' }
     captured = nil
     dsl.diagram.define_singleton_method(:write) { |**opts| captured = opts }
 

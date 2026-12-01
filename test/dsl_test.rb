@@ -25,7 +25,7 @@ class DslTest < Minitest::Test
   end
 
   def test_define_accepts_options
-    dsl = Graphy.define('X', orientation: :horizontal) {}
+    dsl = Graphy.define('X', orientation: :horizontal) { node 'A' }
 
     assert_includes dsl.diagram.graph.to_s, 'rankdir = "LR"'
   end

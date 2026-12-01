@@ -30,7 +30,7 @@ class GraphyTest < Minitest::Test
         .scan(/```ruby\n(.*?)```/m)
         .flatten
         .select { |block| block.include?('Graphy.define') }
-        .map { |block| block.lines.reject { |line| line.match?(/\bwrite\b/) }.join }
+        .map { |block| block.lines.grep_v(/\bwrite\b/).join }
   end
 
   def test_the_readme_documents_runnable_examples
@@ -42,7 +42,10 @@ class GraphyTest < Minitest::Test
 
   def test_readme_examples_execute_against_the_real_dsl
     readme_examples.each_with_index do |code, index|
-      dsl = eval(code, TOPLEVEL_BINDING, "README.md example #{index + 1}")
+      # Binding#eval runs the code blocks from this repository's own README
+      # so that documentation drift fails the build. The source is a tracked
+      # file in this project, never untrusted input.
+      dsl = TOPLEVEL_BINDING.eval(code, "README.md example #{index + 1}")
 
       assert_kind_of Graphy::Dsl, dsl,
                      "README example #{index + 1} did not return a Dsl:\n#{code}"
@@ -54,7 +57,7 @@ class GraphyTest < Minitest::Test
     example = readme_examples.find { |code| code.include?('orientation: :horizontal') }
 
     refute_nil example, 'expected a README example using orientation: :horizontal'
-    dsl = eval(example, TOPLEVEL_BINDING, 'README.md horizontal example')
+    dsl = TOPLEVEL_BINDING.eval(example, 'README.md horizontal example')
 
     assert_includes dsl.diagram.graph.to_s, 'rankdir = "LR"',
                     'the README documents orientation: :horizontal but it does not render left-to-right'

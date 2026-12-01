@@ -37,14 +37,11 @@ module Graphy
     def initialize(name, **options)
       graph_opts = { parent: options[:parent], type: options[:parent]&.type }.compact
       @graph = GraphViz.new(name, **graph_opts)
+      @edges = {}
 
-      GRAPH_ATTRIBUTES.each { |attribute, value| @graph[attribute] = value }
-      NODE_ATTRIBUTES.each { |attribute, value| @graph.node[attribute] = value }
-      EDGE_ATTRIBUTES.each { |attribute, value| @graph.edge[attribute] = value }
-
+      apply_default_attributes!
       @graph[:rankdir] = options[:orientation] == :horizontal ? :LR : :TB
       @graph[:label] = "#{name}\\n\\n"
-      @edges = {}
     end
 
     def get_node(name)
@@ -85,6 +82,12 @@ module Graphy
     end
 
     private
+
+    def apply_default_attributes!
+      GRAPH_ATTRIBUTES.each { |attribute, value| @graph[attribute] = value }
+      NODE_ATTRIBUTES.each { |attribute, value| @graph.node[attribute] = value }
+      EDGE_ATTRIBUTES.each { |attribute, value| @graph.edge[attribute] = value }
+    end
 
     def edge_key(source, target)
       "#{source}->#{target}"

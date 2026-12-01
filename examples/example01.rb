@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'bundler/setup'
 require 'graphy'
 
@@ -13,5 +15,5 @@ Graphy.define 'State machine', orientation: :horizonal do
   step 'C', to: 'D'
   step 'D', to: 'C'
 
-  write png: "#{$0}.png"
+  write png: "#{$PROGRAM_NAME}.png"
 end

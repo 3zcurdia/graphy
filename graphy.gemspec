@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require_relative 'lib/graphy/version'
 
 Gem::Specification.new do |spec|
@@ -7,7 +9,8 @@ Gem::Specification.new do |spec|
   spec.email         = ['ing.ezcurdia@gmail.com']
 
   spec.summary       = 'Create diagrams as code.'
-  spec.description   = 'A small DSL on top of ruby-graphviz to declare graph diagrams as code and render them with Graphviz.'
+  spec.description   = 'A small DSL on top of ruby-graphviz to declare graph ' \
+                       'diagrams as code and render them with Graphviz.'
   spec.homepage      = 'https://github.com/3zcurdia/graphy'
   spec.license       = 'MIT'
   spec.required_ruby_version = '>= 3.2.0'
