@@ -2,10 +2,13 @@
 
 source 'https://rubygems.org'
 
-# Runtime dependencies are declared in graphy.gemspec.
 gemspec
 
-# Development dependencies belong here, never in the gemspec.
-gem 'minitest', '~> 5.27', require: false
-gem 'rake', '~> 13.0'
-gem 'rubocop', '~> 1.75', require: false
+group :dev, :test do
+  gem 'rake', '~> 13.0'
+  gem 'rubocop', '~> 1.75', require: false
+end
+
+group :test do
+  gem 'minitest', '~> 5.27', require: false
+end
