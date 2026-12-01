@@ -27,7 +27,7 @@ Graphy.define 'Life View' do
   entity 'Friendly'
   namespace "Animal Kingdom" do
     entity 'Animal' do
-      attributes :name
+      attrs :name
     end
 
     entity 'Dog', 'Animal' do
