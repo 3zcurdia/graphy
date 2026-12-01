@@ -3,7 +3,7 @@
 require 'bundler/setup'
 require 'graphy'
 
-Graphy.define 'State machine', orientation: :horizonal do
+Graphy.define 'State machine', orientation: :horizontal do
   node 'A'
   node 'B', shape: 'diamond'
   node 'C'
